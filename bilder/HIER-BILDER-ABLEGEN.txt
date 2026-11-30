@@ -1,0 +1,12 @@
+Bildmaterial für streicherplast hier ablegen (GitHub: "Add file" -> "Upload files").
+
+- Fotos: beliebige Dateinamen (JPG, PNG, WEBP). Sie werden in Schritt 2 für
+  Hero-Bild, Meta-Creatives und Facebook-Bilder verwendet - ausschließlich
+  dieses Material.
+- Logo: liegt bereits als Original-SVG von streicherplast.de bei
+  (streicherplast-logo.svg). Falls es eine weiße/negative Variante gibt,
+  gerne zusätzlich hochladen.
+
+Sobald hier eine Datei "hero.jpg" (oder hero.webp / hero.png) liegt, nimmt die
+Seite sie automatisch als Hero-Hintergrund. Ohne Bild bleibt der blau-graue
+Farbverlauf.
