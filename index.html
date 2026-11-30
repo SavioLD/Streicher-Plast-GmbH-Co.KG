@@ -110,7 +110,15 @@ img{max-width:100%;display:block}
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;background:var(--slate-900)}
 .hero__media{position:absolute;inset:0;background-color:#1c2833;background-image:var(--grad);background-size:cover;background-position:center}
+.hero__media::before{content:"";position:absolute;inset:-40px;background:url("bilder/streicherplast-gebaeude.png") center 40%/cover no-repeat;filter:blur(16px) saturate(.5);opacity:.38}
 .hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,30,39,.35),transparent 60%)}
+.hero__photo{display:none}
+@media(min-width:1000px){
+  .hero__photo{display:block;position:relative;z-index:1;align-self:center;flex:0 1 410px;min-width:330px;margin:66px 0 0 auto}
+  .hero__photo img{width:100%;height:auto;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .hero__photo figcaption{position:absolute;left:-24px;bottom:28px;display:flex;align-items:center;gap:9px;background:#fff;color:var(--slate-900);font-size:14px;font-weight:800;padding:10px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .hero__photo figcaption i{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(153,10,44,.2)}
+}
 .hero__inner{position:relative;display:flex;min-height:600px}
 .hero__panel{position:relative;flex:0 0 58%;max-width:680px;display:flex;flex-direction:column;justify-content:center;padding:150px 48px 60px;color:#fff}
 .hero__panel>*{text-shadow:0 1px 14px rgba(10,18,25,.45)}
@@ -383,6 +391,10 @@ footer{padding:52px 0 36px;background:var(--slate-900);color:#d8e1ea}
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Antwort persönlich</span>
         </div>
       </div>
+      <figure class="hero__photo">
+        <img src="creatives/fotos/einrichter-2x.jpg" alt="Mitarbeiter von streicherplast an der Steuerung einer Maschine" width="1082" height="864" />
+        <figcaption><i></i>Moderne Technik · tolles Team</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -748,21 +760,6 @@ footer{padding:52px 0 36px;background:var(--slate-900);color:#d8e1ea}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFormHeight);
   (function(){ var lastW=window.innerWidth;
     window.addEventListener("resize", function(){ if(window.innerWidth!==lastW){ lastW=window.innerWidth; fitFormHeight(); } });
-  })();
-
-  /* ---------- Hero-Foto ----------
-     Liegt ein Bild unter einem dieser Namen in bilder/, wird es als
-     Hero-Hintergrund verwendet. Sonst bleibt der blau-graue Verlauf. */
-  var HERO_IMG = ["bilder/hero.jpg","bilder/hero.webp","bilder/hero.png"];
-  (function(){
-    var media=document.getElementById("heroMedia");
-    (function tryNext(i){
-      if (i>=HERO_IMG.length) return;
-      var probe=new Image();
-      probe.onload=function(){ media.style.backgroundImage="url('"+HERO_IMG[i]+"')"; };
-      probe.onerror=function(){ tryNext(i+1); };
-      probe.src=HERO_IMG[i];
-    })(0);
   })();
 
   var form=document.getElementById("applyForm");

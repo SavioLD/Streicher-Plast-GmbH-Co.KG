@@ -1,12 +1,14 @@
-Bildmaterial für streicherplast hier ablegen (GitHub: "Add file" -> "Upload files").
+Bildmaterial streicherplast
 
-- Fotos: beliebige Dateinamen (JPG, PNG, WEBP). Sie werden in Schritt 2 für
-  Hero-Bild, Meta-Creatives und Facebook-Bilder verwendet - ausschließlich
-  dieses Material.
-- Logo: liegt bereits als Original-SVG von streicherplast.de bei
-  (streicherplast-logo.svg). Falls es eine weiße/negative Variante gibt,
-  gerne zusätzlich hochladen.
+- streicherplast-einrichter.png  Original, 481 x 384 px (Mitarbeiter an der Maschine)
+- streicherplast-gebaeude.png    Original, 481 x 384 px (Firmengebäude Denkingen)
+- streicherplast-logo.svg        Original-Logo von streicherplast.de, unverändert
+- favicon.svg                    Original-Favicon von streicherplast.de
 
-Sobald hier eine Datei "hero.jpg" (oder hero.webp / hero.png) liegt, nimmt die
-Seite sie automatisch als Hero-Hintergrund. Ohne Bild bleibt der blau-graue
-Farbverlauf.
+Die Originale bleiben unverändert. Hochskalierte Arbeitskopien für Creatives
+und Hero liegen in creatives/fotos/ (python3 creatives/fotos_vorbereiten.py).
+
+Bessere Auflösung verfügbar? Datei mit demselben Namen hier ersetzen, dann
+  python3 creatives/fotos_vorbereiten.py
+  node creatives/build.mjs
+ausführen – Seite und alle Creatives ziehen nach.

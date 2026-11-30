@@ -13,7 +13,8 @@ Bewerbung → FAQ → Footer, dazu der Sticky-CTA auf dem Handy.
 ## Inhalt
 
 - `index.html` – die komplette Seite (self-contained, kein Build-Schritt)
-- `bilder/` – Logo, Favicon und später das Bildmaterial
+- `bilder/` – Original-Logo, Favicon und die beiden Original-Fotos
+- `creatives/` – Meta-Creatives, Facebook-Bilder, Werbetexte und der Generator
 - `.nojekyll` – GitHub Pages liefert die Dateien 1:1 aus
 
 ## Live schalten (GitHub Pages)
@@ -151,10 +152,44 @@ Bitte in der Kachel prüfen und danach löschen.
 
 ## Bildmaterial
 
-Ablegen in `bilder/` (siehe `bilder/HIER-BILDER-ABLEGEN.txt`). Ein Bild namens
-`bilder/hero.jpg` (oder `.webp`/`.png`) wird automatisch zum Hero-Hintergrund.
-Creatives und Facebook-Bilder folgen in Schritt 2 und verwenden
-ausschließlich dieses Material.
+| Datei | verwendet für |
+|-------|---------------|
+| `bilder/streicherplast-logo.svg` | Topbar, Hero, Footer, alle Creatives, Facebook (Original, unverändert) |
+| `bilder/streicherplast-einrichter.png` | Fotokarte im Hero (Desktop), Creatives `stelle` und `aufgaben`, Facebook-Titelbild |
+| `bilder/streicherplast-gebaeude.png` | weichgezeichneter Hero-Hintergrund, Creative `check`, Facebook-Titelbild (weichgezeichnet) |
+
+Beide Fotos sind nur **481 × 384 px**. Die Originale bleiben unverändert;
+`creatives/fotos_vorbereiten.py` erzeugt daraus 2,25-fach vergrößerte
+Arbeitskopien (Lanczos + leichte Nachschärfung) in `creatives/fotos/`. Die
+Layouts sind so angelegt, dass die Fotos möglichst wenig vergrößert werden
+(Fotokarten statt Vollflächen, weiche Ausblendung im 9:16-Format).
+Liegen die Fotos in höherer Auflösung vor: Datei in `bilder/` mit gleichem
+Namen ersetzen, beide Skripte erneut ausführen.
+
+## Creatives (Meta Ads) + Facebook-Seite
+
+Alles in `creatives/`, gerendert mit einem Befehl:
+
+```bash
+node creatives/build.mjs
+```
+
+Gleiche Farben, gleiche Schrift (Nunito Sans liegt als woff2 in
+`creatives/fonts/`), Original-Logo – Seite, Creatives und Facebook wirken als
+ein Auftritt. Der Build prüft jede Datei automatisch (kein Text läuft über,
+9:16-Text in der Safe Zone: oben 270 px und unten 380 px frei; Facebook:
+Sicherheitszone und Button-Bereich) und bricht sonst ab.
+
+| Datei | Format | Ansatz |
+|-------|--------|--------|
+| `stelle-4x5.png` / `stelle-9x16.png` | 1080 × 1350 / 1080 × 1920 | Stelle direkt, Benefits, Hürde „Ausbildung + Erfahrung vorausgesetzt“ |
+| `check-4x5.png` / `check-9x16.png` | 1080 × 1350 / 1080 × 1920 | Qualifizierer: die vier K.-o.-Kriterien als Checkliste – filtert auf Qualität |
+| `aufgaben-4x5.png` / `aufgaben-9x16.png` | 1080 × 1350 / 1080 × 1920 | Berufsbild „Rüsten. Einrichten. Optimieren.“ + vier Benefits |
+| `facebook-profilbild.png` | 1080 × 1080 | Original-Logo mittig, mit Rand für den runden Beschnitt |
+| `facebook-titelbild.png` | 1640 × 856 | Logo + Claim in der Sicherheitszone 1092 × 616, unten rechts frei |
+
+Werbetexte (3 Varianten, mit jedem Creative kombinierbar):
+`creatives/werbetexte.md`.
 
 ## Noch zu prüfen
 
@@ -163,3 +198,6 @@ ausschließlich dieses Material.
   ID im Tool anlegen oder Snippet entfernen.
 - Kontakt-Adresse für Fragen: `bewerber@streicherplast.de` (aus der
   offiziellen Ausschreibung).
+- Claim im Facebook-Titelbild „Hinter allem steht der Mensch.“ ist das
+  Leitmotiv der aichele GROUP von der Karriereseite – bei Bedarf in
+  `creatives/build.mjs` ändern.
