@@ -110,14 +110,17 @@ img{max-width:100%;display:block}
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;background:var(--slate-900)}
 .hero__media{position:absolute;inset:0;background-color:#1c2833;background-image:var(--grad);background-size:cover;background-position:center}
-.hero__media::before{content:"";position:absolute;inset:-40px;background:url("bilder/streicherplast-gebaeude.png") center 40%/cover no-repeat;filter:blur(16px) saturate(.5);opacity:.38}
+.hero__media::before{content:"";position:absolute;inset:-40px;background:url("bilder/web/firmengebaeude.jpg") center 40%/cover no-repeat;filter:blur(16px) saturate(.5);opacity:.38}
 .hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,30,39,.35),transparent 60%)}
-.hero__photo{display:none}
+.hero__photo{position:relative;z-index:1;margin:0 22px 44px}
+.hero__photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hero__photo figcaption{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:9px;background:#fff;color:var(--slate-900);font-size:13px;font-weight:800;padding:8px 14px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.hero__photo figcaption i{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(153,10,44,.2)}
+@media(max-width:999px){.hero__inner{flex-direction:column}.hero__panel{flex:none;max-width:none}}
 @media(min-width:1000px){
-  .hero__photo{display:block;position:relative;z-index:1;align-self:center;flex:0 1 410px;min-width:330px;margin:66px 0 0 auto}
-  .hero__photo img{width:100%;height:auto;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-  .hero__photo figcaption{position:absolute;left:-24px;bottom:28px;display:flex;align-items:center;gap:9px;background:#fff;color:var(--slate-900);font-size:14px;font-weight:800;padding:10px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-  .hero__photo figcaption i{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(153,10,44,.2)}
+  .hero__photo{align-self:center;flex:0 1 440px;min-width:340px;margin:66px 0 0 auto}
+  .hero__photo img{border-radius:22px}
+  .hero__photo figcaption{left:-24px;bottom:28px;font-size:14px;padding:10px 16px}
 }
 .hero__inner{position:relative;display:flex;min-height:600px}
 .hero__panel{position:relative;flex:0 0 58%;max-width:680px;display:flex;flex-direction:column;justify-content:center;padding:150px 48px 60px;color:#fff}
@@ -161,6 +164,8 @@ section[id]{scroll-margin-top:66px}
 /* ---------- job (eine Stelle) ---------- */
 .jobs{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .job{position:relative;margin-top:44px;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:34px 34px 30px;box-shadow:0 6px 24px rgba(20,32,43,.06)}
+.job__media{margin:-34px -34px 26px;height:250px;overflow:hidden;border-radius:14px 14px 0 0;background:var(--slate-soft)}
+.job__media img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .job__head{display:flex;gap:18px;align-items:flex-start;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .job__icon{flex:0 0 54px;width:54px;height:54px;border-radius:13px;display:grid;place-items:center;background:var(--slate-soft);border:1px solid var(--line-strong)}
 .job__icon svg{width:27px;height:27px;stroke:var(--brand)}
@@ -191,6 +196,18 @@ section[id]{scroll-margin-top:66px}
 .benefit__ic svg{width:23px;height:23px;stroke:var(--brand)}
 .benefit b{font-family:var(--f-display);font-weight:800;font-size:16.5px;display:block;margin-bottom:6px;color:var(--slate-900)}
 .benefit p{font-size:14px;color:var(--ink-soft);font-weight:600}
+
+/* ---------- Einblicke (Galerie) ---------- */
+.gallery{background:var(--slate-900)}
+.gallery .kicker{color:var(--brand-light)}
+.gallery .sec-title{color:#fff}
+.gallery .sec-lead{color:#c3cfdb}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,220px);gap:16px;margin-top:40px}
+.gal figure{position:relative;border-radius:16px;overflow:hidden;background:#24323f}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal .gal__big{grid-column:span 2;grid-row:span 2}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,30,39,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px}
 
 /* ---------- process ---------- */
 .process{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -317,6 +334,8 @@ footer{padding:52px 0 36px;background:var(--slate-900);color:#d8e1ea}
   .sec-title{font-size:25px}
   .sec-lead{font-size:15px}
   .job{margin-top:30px;padding:24px 18px 22px}
+  .job__media{margin:-24px -18px 20px;height:180px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:132px;gap:10px;margin-top:26px}
   .job__head{gap:14px}
   .job__icon{flex-basis:46px;width:46px;height:46px}
   .job h3{font-size:19px}
@@ -356,6 +375,7 @@ footer{padding:52px 0 36px;background:var(--slate-900);color:#d8e1ea}
     <nav class="topbar__nav" aria-label="Hauptnavigation">
       <a class="navlink" href="#stelle">Die Stelle</a>
       <a class="navlink" href="#benefits">Warum streicherplast</a>
+      <a class="navlink" href="#einblicke">Einblicke</a>
       <a class="navlink" href="#ablauf">Ablauf</a>
       <a class="btn btn--primary btn--sm" href="#bewerbung"><span class="cta-long">Jetzt bewerben</span><span class="cta-short">Bewerben</span></a>
     </nav>
@@ -392,8 +412,8 @@ footer{padding:52px 0 36px;background:var(--slate-900);color:#d8e1ea}
         </div>
       </div>
       <figure class="hero__photo">
-        <img src="creatives/fotos/einrichter-2x.jpg" alt="Mitarbeiter von streicherplast an der Steuerung einer Maschine" width="1082" height="864" />
-        <figcaption><i></i>Moderne Technik · tolles Team</figcaption>
+        <img src="bilder/web/verfahrensmechaniker-steuerung.jpg" alt="Zwei Kollegen von streicherplast an der Steuerung einer Spritzgießmaschine" width="864" height="576" />
+        <figcaption><i></i>Teamarbeit an der Anlage</figcaption>
       </figure>
     </div>
   </div>
@@ -419,6 +439,7 @@ footer{padding:52px 0 36px;background:var(--slate-900);color:#d8e1ea}
     <p class="sec-lead">Vollzeit mit 40&nbsp;Stunden pro Woche, Einstieg zum nächstmöglichen Zeitpunkt – am Standort Denkingen, am Fuße der Schwäbischen Alb.</p>
 
     <article class="job reveal">
+      <div class="job__media"><img src="bilder/web/spritzgiessmaschine-2k.jpg" alt="Spritzgießmaschine in der Fertigung von streicherplast" width="864" height="576" loading="lazy" /></div>
       <div class="job__head">
         <div class="job__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div>
@@ -479,6 +500,22 @@ footer{padding:52px 0 36px;background:var(--slate-900);color:#d8e1ea}
       <div class="benefit benefit--key reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><b>Betriebliche Altersvorsorge</b><p>Gruppenvertrag mit Zuschuss vom Arbeitgeber – damit du schon heute entspannt für später vorsorgst.</p></div>
       <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4M10 10v4M14 10v4M18 10v4"/></svg></div><b>Moderne Technik</b><p>Spritzguss bis 800&nbsp;g Spritzteilgewicht, 1K-/2K- und Insert-Technik, eigener Formenbau – alles unter einem Dach.</p></div>
       <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></div><b>Starke Gruppe im Rücken</b><p>Als Teil der familiengeführten aichele GROUP sind wir bodenständig, mittelständisch und zukunftssicher aufgestellt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EINBLICKE ============ -->
+<section class="gallery" id="einblicke">
+  <div class="shell">
+    <span class="kicker">Einblicke</span>
+    <h2 class="sec-title">So sieht dein Arbeitsplatz aus.</h2>
+    <p class="sec-lead">Moderne Spritzgießtechnik, eigener Formenbau und ein Team, das zusammenhält – bei streicherplast in Denkingen.</p>
+    <div class="gal">
+      <figure class="gal__big reveal"><img src="bilder/web/team-bauteil.jpg" alt="Drei Kollegen von streicherplast begutachten gemeinsam ein Kunststoffbauteil" width="864" height="576" loading="lazy" /><figcaption>Teamarbeit</figcaption></figure>
+      <figure class="reveal"><img src="bilder/web/werkzeug-aufspannen.jpg" alt="Mitarbeiter arbeitet lächelnd an einem Spritzgießwerkzeug" width="864" height="576" loading="lazy" /><figcaption>Werkzeuge rüsten</figcaption></figure>
+      <figure class="reveal"><img src="bilder/web/spritzgiessmaschine.jpg" alt="Spritzgießmaschine bei streicherplast" width="864" height="576" loading="lazy" /><figcaption>Moderne Spritzgießtechnik</figcaption></figure>
+      <figure class="reveal"><img src="bilder/web/einrichter-charmilles.jpg" alt="Mitarbeiter an der Steuerung einer Charmilles-Anlage" width="864" height="576" loading="lazy" /><figcaption>Präzision an der Anlage</figcaption></figure>
+      <figure class="reveal"><img src="bilder/web/firmengebaeude.jpg" alt="Firmengebäude von streicherplast in Denkingen" width="864" height="576" loading="lazy" /><figcaption>Unser Standort in Denkingen</figcaption></figure>
     </div>
   </div>
 </section>

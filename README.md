@@ -13,8 +13,9 @@ Bewerbung → FAQ → Footer, dazu der Sticky-CTA auf dem Handy.
 ## Inhalt
 
 - `index.html` – die komplette Seite (self-contained, kein Build-Schritt)
-- `bilder/` – Original-Logo, Favicon und die beiden Original-Fotos
-- `creatives/` – Meta-Creatives, Facebook-Bilder, Werbetexte und der Generator
+- `bilder/` – Logos (streicherplast, Fachkräfte Kompass), Fotos von streicherplast (`fotos/` Originale, `web/` für die Seite)
+- `creatives/fachkraefte-kompass/` – Meta-Creatives im Namen vom Fachkräfte Kompass
+- `creatives/` – Facebook-Bilder für streicherplast, Werbetexte, Generatoren
 - `.nojekyll` – GitHub Pages liefert die Dateien 1:1 aus
 
 ## Live schalten (GitHub Pages)
@@ -152,44 +153,66 @@ Bitte in der Kachel prüfen und danach löschen.
 
 ## Bildmaterial
 
-| Datei | verwendet für |
-|-------|---------------|
-| `bilder/streicherplast-logo.svg` | Topbar, Hero, Footer, alle Creatives, Facebook (Original, unverändert) |
-| `bilder/streicherplast-einrichter.png` | Fotokarte im Hero (Desktop), Creatives `stelle` und `aufgaben`, Facebook-Titelbild |
-| `bilder/streicherplast-gebaeude.png` | weichgezeichneter Hero-Hintergrund, Creative `check`, Facebook-Titelbild (weichgezeichnet) |
+Alle Fotos stammen von streicherplast (streicherplast.de bzw. vom Kunden),
+Originale in `bilder/fotos/` (864 × 576 px), komprimierte Web-Versionen in
+`bilder/web/` (`python3 bilder/web_versionen.py`).
 
-Beide Fotos sind nur **481 × 384 px**. Die Originale bleiben unverändert;
-`creatives/fotos_vorbereiten.py` erzeugt daraus 2,25-fach vergrößerte
-Arbeitskopien (Lanczos + leichte Nachschärfung) in `creatives/fotos/`. Die
-Layouts sind so angelegt, dass die Fotos möglichst wenig vergrößert werden
-(Fotokarten statt Vollflächen, weiche Ausblendung im 9:16-Format).
-Liegen die Fotos in höherer Auflösung vor: Datei in `bilder/` mit gleichem
-Namen ersetzen, beide Skripte erneut ausführen.
+| Foto | Seite | Creatives |
+|------|-------|-----------|
+| `verfahrensmechaniker-steuerung.jpg` | Hero-Fotokarte | Motiv „treffer“ |
+| `spritzgiessmaschine-2k.jpg` | Bild in der Stellenkarte | – |
+| `team-bauteil.jpg` | Galerie „Einblicke“ (groß) | Motiv „check“ |
+| `werkzeug-aufspannen.jpg` | Galerie | Motiv „wechsel“ |
+| `spritzgiessmaschine.jpg` | Galerie | – |
+| `einrichter-charmilles.jpg` | Galerie | Facebook-Titelbild |
+| `firmengebaeude.jpg` | Galerie, Hero-Hintergrund (weichgezeichnet) | Facebook-Titelbild (weichgezeichnet) |
 
-## Creatives (Meta Ads) + Facebook-Seite
+Weitere Fotos liegen bereit (`team-gespraech`, `werkzeug-detail`,
+`mitarbeiter-schleifen`, `granulat-hand`). Die beiden ursprünglich gelieferten
+Bilder (`bilder/streicherplast-*.png`, 481 × 384 px) sind durch die
+höher aufgelösten Fassungen ersetzt.
 
-Alles in `creatives/`, gerendert mit einem Befehl:
+Alle Galeriebilder haben feste Seitenverhältnisse und laden „lazy“ – es
+entsteht keine Layoutverschiebung, die Mobile-Laufruhe des Formulars ist
+nach dem Einbau erneut geprüft (0 Scroll-Events, 360–414 px).
+
+## Meta-Creatives im Namen vom Fachkräfte Kompass
 
 ```bash
-node creatives/build.mjs
+node creatives/build-fk.mjs
 ```
 
-Gleiche Farben, gleiche Schrift (Nunito Sans liegt als woff2 in
-`creatives/fonts/`), Original-Logo – Seite, Creatives und Facebook wirken als
-ein Auftritt. Der Build prüft jede Datei automatisch (kein Text läuft über,
-9:16-Text in der Safe Zone: oben 270 px und unten 380 px frei; Facebook:
-Sicherheitszone und Button-Bereich) und bricht sonst ab.
+Stil von der-fachkraefte-kompass.com: Nachtblau `#0F1B2D`, Blau `#2B59C3`,
+Hellblau `#7FA2F0`, Schrift Plus Jakarta Sans (woff2 in `creatives/fonts/`),
+Orbit-Linien, Fotokarten mit versetztem Rahmen, schwebende „Treffer“-Karten,
+Hellblau-CTA. Logo: `bilder/fachkraefte-kompass-logo-weiss.svg` (Original-
+Wortmarke von der Website). Fotos: ausschließlich streicherplast.
 
-| Datei | Format | Ansatz |
-|-------|--------|--------|
-| `stelle-4x5.png` / `stelle-9x16.png` | 1080 × 1350 / 1080 × 1920 | Stelle direkt, Benefits, Hürde „Ausbildung + Erfahrung vorausgesetzt“ |
-| `check-4x5.png` / `check-9x16.png` | 1080 × 1350 / 1080 × 1920 | Qualifizierer: die vier K.-o.-Kriterien als Checkliste – filtert auf Qualität |
-| `aufgaben-4x5.png` / `aufgaben-9x16.png` | 1080 × 1350 / 1080 × 1920 | Berufsbild „Rüsten. Einrichten. Optimieren.“ + vier Benefits |
-| `facebook-profilbild.png` | 1080 × 1080 | Original-Logo mittig, mit Rand für den runden Beschnitt |
-| `facebook-titelbild.png` | 1640 × 856 | Logo + Claim in der Sicherheitszone 1092 × 616, unten rechts frei |
+3 Motive × 3 Formate = 9 Dateien in `creatives/fachkraefte-kompass/`:
 
-Werbetexte (3 Varianten, mit jedem Creative kombinierbar):
-`creatives/werbetexte.md`.
+| Motiv | Ansatz | Story 1080 × 1920 | Post 1080 × 1350 | Quer 1910 × 1000 |
+|-------|--------|-------------------|------------------|------------------|
+| treffer | Berufsbild direkt: „Verfahrensmechaniker? Hier ist dein Treffer.“ | `treffer-story.png` | `treffer-post.png` | `treffer-quer.png` |
+| wechsel | Problem → Lösung: „Dein Job passt nicht mehr? Dieser hier schon.“ | `wechsel-story.png` | `wechsel-post.png` | `wechsel-quer.png` |
+| check | Qualifizierer: „Passt das zu dir? 4× Ja? Bewirb dich.“ + die vier K.-o.-Kriterien | `check-story.png` | `check-post.png` | `check-quer.png` |
+
+Jedes Motiv nennt die Hürde (Ausbildung + Erfahrung) – Qualität statt Masse.
+Der Build prüft automatisch: nichts läuft über, Abstand zum Rand, und in der
+Story liegt aller Text zwischen 270 px und 1540 px (Safe Zone).
+
+Werbetexte (3 Varianten im Namen vom Fachkräfte Kompass, mit jedem Creative
+kombinierbar): `creatives/werbetexte.md`.
+
+## Facebook-Seite streicherplast
+
+```bash
+node creatives/build-facebook.mjs
+```
+
+| Datei | Format |
+|-------|--------|
+| `creatives/facebook-profilbild.png` | 1080 × 1080, Original-Logo mittig, Rand für den runden Beschnitt |
+| `creatives/facebook-titelbild.png` | 1640 × 856, Logo + Claim in der Sicherheitszone 1092 × 616, unten rechts frei |
 
 ## Noch zu prüfen
 
@@ -198,6 +221,6 @@ Werbetexte (3 Varianten, mit jedem Creative kombinierbar):
   ID im Tool anlegen oder Snippet entfernen.
 - Kontakt-Adresse für Fragen: `bewerber@streicherplast.de` (aus der
   offiziellen Ausschreibung).
-- Claim im Facebook-Titelbild „Hinter allem steht der Mensch.“ ist das
-  Leitmotiv der aichele GROUP von der Karriereseite – bei Bedarf in
-  `creatives/build.mjs` ändern.
+- Die Creatives nennen streicherplast als Arbeitgeber im Text. Soll der
+  Kunde in der Anzeige anonym bleiben („Kunststoffbetrieb in Denkingen“),
+  sind das die Texte in `MOTIVE` in `creatives/build-fk.mjs`.

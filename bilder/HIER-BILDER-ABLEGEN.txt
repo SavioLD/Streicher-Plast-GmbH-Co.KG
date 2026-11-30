@@ -1,14 +1,13 @@
 Bildmaterial streicherplast
 
-- streicherplast-einrichter.png  Original, 481 x 384 px (Mitarbeiter an der Maschine)
-- streicherplast-gebaeude.png    Original, 481 x 384 px (Firmengebäude Denkingen)
-- streicherplast-logo.svg        Original-Logo von streicherplast.de, unverändert
-- favicon.svg                    Original-Favicon von streicherplast.de
+- fotos/   Originale von streicherplast (864 x 576 px)
+- web/     komprimierte Fassungen für die Karriereseite (python3 bilder/web_versionen.py)
+- streicherplast-logo.svg              Original-Logo von streicherplast.de, unverändert
+- fachkraefte-kompass-logo-weiss.svg   Wortmarke Fachkräfte Kompass (für die Meta-Creatives)
 
-Die Originale bleiben unverändert. Hochskalierte Arbeitskopien für Creatives
-und Hero liegen in creatives/fotos/ (python3 creatives/fotos_vorbereiten.py).
-
-Bessere Auflösung verfügbar? Datei mit demselben Namen hier ersetzen, dann
-  python3 creatives/fotos_vorbereiten.py
-  node creatives/build.mjs
-ausführen – Seite und alle Creatives ziehen nach.
+Neue oder höher aufgelöste Fotos: in fotos/ ablegen (gleicher Name ersetzt),
+dann
+  python3 bilder/web_versionen.py
+  node creatives/build-fk.mjs
+  node creatives/build-facebook.mjs
+ausführen – Seite und Creatives ziehen nach.

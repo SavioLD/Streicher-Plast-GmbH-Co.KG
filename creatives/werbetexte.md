@@ -1,8 +1,10 @@
-# Werbetexte Meta Ads – streicherplast
+# Werbetexte Meta Ads – im Namen vom Fachkräfte Kompass
+
+Stelle: Verfahrensmechaniker Kunststoff- und Kautschuktechnik /
+Kunststoff- und Kautschuktechnologe (m/w/d) bei streicherplast, Denkingen.
 
 Drei Varianten mit unterschiedlichem Ansatz. Jede passt zu jedem Creative
-(keine Bildbezüge). Ziel: Qualität statt Masse – jede Variante nennt die
-Voraussetzungen.
+(keine Bildbezüge). Jede nennt die Voraussetzungen – Qualität statt Masse.
 
 | Variante | Ansatz |
 |----------|--------|
@@ -13,12 +15,12 @@ Voraussetzungen.
 ```
 VARIANTE 1
 Primärtext:
-Ein Team, das zusammenhält. Gleitzeit. Betriebliche Altersvorsorge. 🤝
+Tolles Team, Gleitzeit und betriebliche Altersvorsorge – klingt nach einem Job, der passt? 🤝
 
-Bei streicherplast in Denkingen suchen wir Verstärkung als Verfahrensmechaniker Kunststoff- und Kautschuktechnik bzw. Kunststoff- und Kautschuktechnologe (m/w/d).
+Wir vom Fachkräfte Kompass suchen für streicherplast in Denkingen einen Verfahrensmechaniker Kunststoff- und Kautschuktechnik bzw. Kunststoff- und Kautschuktechnologen (m/w/d).
 
 Das erwartet dich:
-✅ Tolles Team und gute Gemeinschaft – familiengeführt, flache Hierarchien
+✅ Tolles Team und gute Gemeinschaft im familiengeführten Betrieb
 ✅ Gleitzeit bei 40 Stunden pro Woche
 ✅ Betriebliche Altersvorsorge mit Arbeitgeberzuschuss
 ✅ Moderne Spritzgießtechnik und eigener Formenbau
@@ -26,40 +28,39 @@ Das erwartet dich:
 Das bringst du mit: abgeschlossene Ausbildung im Beruf, einschlägige Berufserfahrung, gute Deutschkenntnisse und Führerschein.
 
 👉 Jetzt in 60 Sekunden bewerben – ohne Lebenslauf, ohne Anschreiben.
-Überschrift: Gleitzeit, Altersvorsorge & ein starkes Team
+Überschrift: Gleitzeit, Altersvorsorge & starkes Team
 Beschreibung: Verfahrensmechaniker (m/w/d) · Denkingen
 
 VARIANTE 2
 Primärtext:
-Du bist Verfahrensmechaniker Kunststoff- und Kautschuktechnik oder Kunststoff- und Kautschuktechnologe (m/w/d) – und Spritzguss ist genau dein Ding? 🔧
+Verfahrensmechaniker Kunststoff & Kautschuk (m/w/d)? Dann haben wir einen Treffer für dich. 🎯
 
-Bei streicherplast in Denkingen zeigst du, was du kannst:
-🔹 Werkzeuge selbstständig aufspannen und abbauen
-🔹 Anlagen und Zusatzeinrichtungen einrichten
-🔹 Produkt- und Materialbemusterungen durchführen und bewerten
-🔹 Prozessabläufe kontrollieren und optimieren
+Bei unserem Partner streicherplast in Denkingen:
+🔹 spannst du Werkzeuge selbstständig auf und ab
+🔹 richtest Anlagen und Zusatzeinrichtungen ein
+🔹 führst Produkt- und Materialbemusterungen durch
+🔹 kontrollierst und optimierst den Prozessablauf
 
-Dafür brauchst du eine abgeschlossene Ausbildung im Beruf und einschlägige Berufserfahrung, dazu gute Deutschkenntnisse und einen Führerschein.
+Voraussetzung: abgeschlossene Ausbildung als Verfahrensmechaniker Kunststoff- und Kautschuktechnik oder Kunststoff- und Kautschuktechnologe, einschlägige Berufserfahrung, gute Deutschkenntnisse und Führerschein.
 
-Und wir? Bieten dir ein tolles Team, Gleitzeit und eine betriebliche Altersvorsorge.
+Dafür gibt's ein tolles Team, Gleitzeit und eine betriebliche Altersvorsorge.
 
-👉 Bewirb dich jetzt in 60 Sekunden – ganz ohne Lebenslauf.
-Überschrift: Verfahrensmechaniker (m/w/d) gesucht
+👉 In 60 Sekunden bewerben – wir melden uns persönlich.
+Überschrift: Verfahrensmechaniker? Dein Treffer.
 Beschreibung: Jetzt in 60 Sek. bewerben
 
 VARIANTE 3
 Primärtext:
-Du kennst dich mit Werkzeugen, Anlagen und Prozessen bestens aus – aber im Großbetrieb bist du nur eine Personalnummer? 🤔
+Dein Job passt nicht mehr? 🤔
+Zu wenig Wertschätzung, zu viel Hierarchie, keine Flexibilität?
 
-Bei streicherplast läuft das anders. Wir sind ein familiengeführtes Unternehmen der aichele GROUP in Denkingen – mit flachen Hierarchien und kurzen Wegen. Hier zählt deine Erfahrung, und deine Ideen zur Prozessoptimierung werden gehört.
+Wir vom Fachkräfte Kompass haben was Besseres für dich: Bei streicherplast in Denkingen suchen wir einen Verfahrensmechaniker Kunststoff- und Kautschuktechnik bzw. Kunststoff- und Kautschuktechnologen (m/w/d).
 
-Wir suchen Verstärkung als Verfahrensmechaniker Kunststoff- und Kautschuktechnik bzw. Kunststoff- und Kautschuktechnologe (m/w/d).
-
-Was dich erwartet: ein tolles Team, eine gute Gemeinschaft, Gleitzeit und eine betriebliche Altersvorsorge.
+Dort zählt deine Erfahrung: familiengeführt, flache Hierarchien, ein tolles Team – dazu Gleitzeit und betriebliche Altersvorsorge.
 
 Voraussetzung: abgeschlossene Ausbildung im Beruf, einschlägige Berufserfahrung, gute Deutschkenntnisse und Führerschein.
 
-👉 In 60 Sekunden bewerben – ohne Lebenslauf und Anschreiben.
-Überschrift: Mehr als nur eine Personalnummer
+👉 Jetzt wechseln: in 60 Sekunden bewerben, ganz ohne Lebenslauf.
+Überschrift: Dein Job passt nicht mehr? Dieser schon.
 Beschreibung: Verfahrensmechaniker (m/w/d) · Denkingen
 ```

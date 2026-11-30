@@ -1,21 +1,20 @@
 /* =====================================================================
-   CREATIVE-GENERATOR · streicherplast
+   FACEBOOK-SEITE streicherplast · Profilbild + Titelbild
    ---------------------------------------------------------------------
    Rendert alle Meta-Creatives und die Facebook-Bilder aus HTML/CSS – im
    CI der Karriereseite (gleiche Farben, gleiche Schrift Nunito Sans,
    Original-Logo). Ein Befehl:
 
-     node creatives/build.mjs
+     node creatives/build-facebook.mjs
 
-   Bildmaterial: ausschließlich bilder/streicherplast-einrichter.png und
-   bilder/streicherplast-gebaeude.png (Originale, 481 x 384 px). Verwendet
-   werden die Arbeitskopien aus creatives/fotos/ (fotos_vorbereiten.py).
+   (Die Meta-Ads im Namen vom Fachkräfte Kompass: creatives/build-fk.mjs)
+
+   Bildmaterial: Fotos von streicherplast aus bilder/fotos/.
    Logo: bilder/streicherplast-logo.svg, unverändert – nicht nachgebaut,
    nicht eingefärbt, Seitenverhältnis bleibt erhalten.
 
-   Der Build prüft jede Datei: kein Text läuft aus seinem Bereich, und im
-   9:16-Format liegt aller Text in der Safe Zone (oben 270 px und unten
-   380 px frei). Sonst bricht er mit einer Meldung ab.
+   Der Build prüft den runden Beschnitt des Profilbilds sowie
+   Sicherheitszone und Button-Bereich des Titelbilds.
    ===================================================================== */
 
 import { createRequire } from 'node:module';
@@ -31,8 +30,8 @@ const b64 = (p, mime) => `data:${mime};base64,${readFileSync(join(ROOT, p)).toSt
 
 const LOGO = b64('bilder/streicherplast-logo.svg', 'image/svg+xml');
 const FOTO = {
-  einrichter: b64('creatives/fotos/einrichter-2x.jpg', 'image/jpeg'),
-  gebaeude:   b64('creatives/fotos/gebaeude-2x.jpg', 'image/jpeg')
+  einrichter: b64('bilder/fotos/einrichter-charmilles.jpg', 'image/jpeg'),
+  gebaeude:   b64('bilder/fotos/firmengebaeude.jpg', 'image/jpeg')
 };
 const FONTS = [600, 700, 800, 900].map(w =>
   `@font-face{font-family:"Nunito Sans";font-weight:${w};font-style:normal;font-display:block;` +
@@ -127,102 +126,6 @@ const cta = (b, s) => `<div class="cta safe"><span><b>${b}</b><small>${s}</small
 const qual = () => `<div class="qual safe">${I.check}<span><b>Ausbildung + Berufserfahrung</b> vorausgesetzt</span></div>`;
 const benGrid = () => `<div class="bgrid safe">${T.benefits.map((t, i) => `<div class="ben"><span class="ic">${BEN_ICON[i]}</span><b>${t}</b></div>`).join('')}</div>`;
 
-/* ---------------------------------------------------------------------
-   MOTIVE – drei unterschiedliche Ansätze, alle mit Stellenbezeichnung
-   und Qualifikationshürde (Qualität vor Masse):
-     stelle   – Stelle direkt ansprechen, Foto Einrichter
-     check    – Qualifizierer: die vier K.-o.-Kriterien als Checkliste
-     aufgaben – Berufsbild + Benefits ("Rüsten. Einrichten. Optimieren.")
-   --------------------------------------------------------------------- */
-const MOTIVE = {
-  stelle: {
-    '4x5': () => `
-      <div class="glow"></div>
-      <div class="in" style="inset:58px 60px 60px">
-        <div class="top">${logo()}${pill('Wir stellen ein')}</div>
-        <div class="photo" style="height:560px;margin-top:34px"><img src="${FOTO.einrichter}" style="object-position:40% 30%"><span class="tag">${T.ort} · Vollzeit</span></div>
-        <h1 class="safe" style="font-size:64px;margin-top:36px">${T.stelle}</h1>
-        <p class="alt safe">${T.alt}</p>
-        <div style="margin-top:24px">${chips(['Tolles Team', 'Gleitzeit', 'Betriebl. Altersvorsorge'])}</div>
-        <div style="margin-top:auto">${cta('Jetzt in 60 Sek. bewerben', 'Ohne Lebenslauf · Ausbildung + Erfahrung vorausgesetzt')}</div>
-      </div>`,
-    '9x16': () => `
-      <div class="photo bleed" style="height:1180px"><img src="${FOTO.einrichter}" style="object-position:38% 30%"></div>
-      <div class="fade" style="top:640px;height:560px;background:linear-gradient(180deg,rgba(19,28,37,0) 0%,rgba(19,28,37,.55) 100%)"></div>
-      <div class="glow" style="bottom:-200px"></div>
-      <div class="in" style="left:64px;right:64px;top:280px;bottom:380px">
-        <div class="top">${logo()}${pill('Wir stellen ein')}</div>
-        <div style="margin-top:auto">
-          <p class="kicker safe">${T.ort} · Vollzeit · 40 Std.</p>
-          <h1 class="safe" style="font-size:70px;margin-top:14px">${T.stelle}</h1>
-          <p class="alt safe">${T.alt}</p>
-          <div style="margin-top:26px">${chips(['Tolles Team', 'Gleitzeit', 'Betriebl. Altersvorsorge'])}</div>
-          <div style="margin-top:34px">${cta('Jetzt in 60 Sek. bewerben', 'Ohne Lebenslauf · Ausbildung + Erfahrung vorausgesetzt')}</div>
-        </div>
-      </div>`
-  },
-
-  check: {
-    '4x5': () => `
-      <div class="glow"></div>
-      <div class="in" style="inset:58px 60px 60px">
-        <div class="top">${logo()}${pill(T.ort)}</div>
-        <div class="photo" style="height:250px;margin-top:32px"><img src="${FOTO.gebaeude}" style="object-position:50% 55%"></div>
-        <p class="kicker safe" style="margin-top:34px">Verfahrensmechaniker (m/w/d) gesucht</p>
-        <h1 class="safe" style="font-size:76px;margin-top:8px">Passt das zu dir?</h1>
-        <div class="card safe" style="margin-top:26px">
-          ${T.muss.map(t => `<div class="row"><span class="ck">${I.check}</span><span>${t}</span></div>`).join('')}
-        </div>
-        <div style="margin-top:auto">${cta('4× Ja? Dann sollten wir reden.', 'In 60 Sek. bewerben · ohne Lebenslauf')}</div>
-      </div>`,
-    '9x16': () => `
-      <div class="photo bleed" style="height:900px"><img src="${FOTO.gebaeude}" style="object-position:50% 40%"></div>
-      <div class="glow" style="bottom:-200px"></div>
-      <div class="in" style="left:64px;right:64px;top:280px;bottom:380px">
-        <div class="top">${logo()}${pill(T.ort)}</div>
-        <div style="margin-top:auto">
-          <p class="kicker safe">Verfahrensmechaniker (m/w/d) gesucht</p>
-          <h1 class="safe" style="font-size:84px;margin-top:10px">Passt das zu dir?</h1>
-          <div class="card safe" style="margin-top:30px">
-            ${T.muss.map(t => `<div class="row"><span class="ck">${I.check}</span><span>${t}</span></div>`).join('')}
-          </div>
-          <div style="margin-top:34px">${cta('4× Ja? Dann sollten wir reden.', 'In 60 Sek. bewerben · ohne Lebenslauf')}</div>
-        </div>
-      </div>`
-  },
-
-  aufgaben: {
-    '4x5': () => `
-      <div class="glow"></div>
-      <div class="in" style="inset:58px 60px 60px">
-        <div class="top">${logo()}${pill('Wir stellen ein')}</div>
-        <div style="display:flex;gap:30px;align-items:stretch;margin-top:36px">
-          <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
-            <h1 class="safe" style="font-size:66px;line-height:1.02">Rüsten.<br>Einrichten.<br>Optimieren.</h1>
-            <p class="alt safe" style="font-size:26px;margin-top:16px">Als Verfahrensmechaniker Kunststoff &amp; Kautschuk (m/w/d) in ${T.ort}</p>
-          </div>
-          <div class="photo" style="flex:0 0 400px;height:440px"><img src="${FOTO.einrichter}" style="object-position:62% 40%"></div>
-        </div>
-        <p class="lead safe" style="margin-top:30px">Selbstständig an modernen Spritzgießanlagen – und mit einem Team, das zusammenhält.</p>
-        <div style="margin-top:24px">${benGrid()}</div>
-        <div style="margin-top:auto">${cta('Jetzt bewerben', 'In 60 Sek. · ohne Lebenslauf · Erfahrung vorausgesetzt')}</div>
-      </div>`,
-    '9x16': () => `
-      <div class="photo bleed" style="height:1000px"><img src="${FOTO.einrichter}" style="object-position:58% 30%"></div>
-      <div class="glow" style="bottom:-200px"></div>
-      <div class="in" style="left:64px;right:64px;top:280px;bottom:380px">
-        <div class="top">${logo()}${pill('Wir stellen ein')}</div>
-        <div style="margin-top:auto">
-          <h1 class="safe" style="font-size:80px;line-height:1.02">Rüsten.<br>Einrichten.<br>Optimieren.</h1>
-          <p class="alt safe" style="margin-top:14px">Als Verfahrensmechaniker Kunststoff &amp; Kautschuk (m/w/d) in ${T.ort}</p>
-          <div style="margin-top:28px">${benGrid()}</div>
-          <div style="margin-top:32px">${cta('Jetzt bewerben', 'In 60 Sek. · ohne Lebenslauf · Erfahrung vorausgesetzt')}</div>
-        </div>
-      </div>`
-  }
-};
-
-const FORMATE = { '4x5': [1080, 1350], '9x16': [1080, 1920] };
 
 /* ---------- Facebook-Seite ---------- */
 const FACEBOOK = {
@@ -275,13 +178,6 @@ const checksFor = (fmt) => new Function(`
     if (r.bottom > H - ${fmt === '9x16' ? 380 : 40}) out.push('Text unter der Safe Zone: ' + el.textContent.trim().slice(0, 30));
     ${fmt === '9x16' ? "if (r.top < 270) out.push('Text über der Safe Zone: ' + el.textContent.trim().slice(0, 30));" : ''} });
   return out;`);
-
-for (const [motiv, formate] of Object.entries(MOTIVE)) {
-  for (const [fmt, html] of Object.entries(formate)) {
-    const [w, h] = FORMATE[fmt];
-    await render(`${motiv}-${fmt}`, w, h, html(), checksFor(fmt));
-  }
-}
 
 await render('facebook-profilbild', 1080, 1080, FACEBOOK['facebook-profilbild'].html(), () => {
   /* Logo muss mit Rand komplett im runden Ausschnitt liegen (Radius 540) */
