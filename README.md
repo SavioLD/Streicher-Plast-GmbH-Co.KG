@@ -203,6 +203,9 @@ Story liegt aller Text zwischen 270 px und 1540 px (Safe Zone).
 Werbetexte (3 Varianten im Namen vom Fachkräfte Kompass, mit jedem Creative
 kombinierbar): `creatives/werbetexte.md`.
 
+Meta-Lead-Formular (Instant Form, nur K.-o.-Fragen mit Ja/Nein, Datenschutz-
+Hinweis, alles zum Reinkopieren): `creatives/meta-lead-formular.md`.
+
 ## Facebook-Seite streicherplast
 
 ```bash
